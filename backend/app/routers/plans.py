@@ -1,3 +1,4 @@
+from app.models.api_key import ApiKey
 """Subscription plans, free trial activation, subscription status, and usage analytics."""
 
 from datetime import timedelta
