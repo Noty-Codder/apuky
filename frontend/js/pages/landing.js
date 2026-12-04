@@ -478,7 +478,7 @@ curl -s "${esc(baseUrl)}/status" \\
     document.getElementById("shelf-featured")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
     try {
-      const data = await apiFetch("/v1/media/search", {
+      const _res = await fetch(`${getApiBase()}/v1/media/search`, {
         method: "POST",
         headers: {
           "X-API-Key": demoApiKey,
@@ -486,6 +486,7 @@ curl -s "${esc(baseUrl)}/status" \\
         },
         body: JSON.stringify({ query: query, limit: 6 }),
       });
+      const data = await _res.json();
 
       if (data && data.results && data.results.length > 0) {
         const formatted = data.results.map((r) => ({

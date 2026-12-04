@@ -531,6 +531,7 @@ async def _handle_media_gateway_action(
                 )
             else:
                 effective_action = token_data.get("t", "audio") if (media_action == "file" and token_data) else media_action
+                db.commit()
                 prepared = await prepare_media_download(
                     db,
                     action=effective_action,
