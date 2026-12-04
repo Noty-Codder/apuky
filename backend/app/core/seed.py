@@ -305,7 +305,6 @@ def seed_initial_data(db: Session) -> None:
                     status="active",
                     starts_at=now,
                     expires_at=now + timedelta(days=3650),
-                    payment_reference="system_demo_seed",
                 )
                 db.add(demo_sub)
                 db.flush()

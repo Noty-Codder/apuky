@@ -478,7 +478,7 @@ curl -s "${esc(baseUrl)}/status" \\
     document.getElementById("shelf-featured")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
     try {
-      const data = await api("/v1/media/search", {
+      const data = await apiFetch("/v1/media/search", {
         method: "POST",
         headers: {
           "X-API-Key": demoApiKey,
